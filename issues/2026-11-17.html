@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nottia Weekly Newsletter - 2026-11-17</title>
+  <style>
+    :root {
+      --ink: #151718;
+      --sub: #5d646b;
+      --line: #d8dde2;
+      --bg: #f6f7f4;
+      --panel: #ffffff;
+      --tint: #eef4f2;
+      --blue: #255e7c;
+      --green: #286f58;
+      --rust: #8a5636;
+      --soft-blue: #e8f1f5;
+      --soft-green: #e9f3ee;
+      --soft-rust: #f4ece5;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Malgun Gothic", "맑은 고딕", Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.62;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(37, 94, 124, 0.28);
+    }
+
+    a:hover {
+      border-bottom-color: var(--blue);
+    }
+
+    code {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .wrap {
+      width: min(1080px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 30px 0 58px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-top: 3px solid var(--ink);
+      border-bottom: 1px solid var(--line);
+      color: var(--sub);
+      font-size: 13px;
+    }
+
+    .topbar strong {
+      color: var(--ink);
+    }
+
+    .hero {
+      padding: 34px 0 28px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 760px;
+      font-size: clamp(34px, 5.5vw, 68px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 16px 0 0;
+      max-width: 720px;
+      color: #343a40;
+      font-size: 17px;
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      color: var(--sub);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .digest {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 22px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .glance,
+    .editorial {
+      padding: 20px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+    }
+
+    .glance ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .glance li + li {
+      margin-top: 10px;
+    }
+
+    .editorial p {
+      margin: 0;
+      color: #353b41;
+    }
+
+    .brief-list {
+      display: grid;
+      gap: 14px;
+      padding: 24px 0;
+    }
+
+    .brief {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 18px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .label {
+      display: grid;
+      align-content: start;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      width: fit-content;
+      min-height: 25px;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: #263036;
+      background: var(--soft-blue);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .badge.green {
+      background: var(--soft-green);
+      color: var(--green);
+    }
+
+    .badge.rust {
+      background: var(--soft-rust);
+      color: var(--rust);
+    }
+
+    .signal {
+      color: var(--sub);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .brief h2 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.28;
+      letter-spacing: 0;
+    }
+
+    .brief-body p,
+    .brief p {
+      margin: 10px 0 0;
+      color: #363d43;
+      font-size: 15px;
+    }
+
+    .brief-body p:first-child {
+      margin-top: 10px;
+    }
+
+    .brief-body p + p {
+      margin-top: 8px;
+    }
+
+    .keyword-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0 0;
+    }
+
+    .keyword-card {
+      min-height: 118px;
+      padding: 14px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--blue);
+    }
+
+    .keyword-title {
+      display: block;
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .keyword-card p {
+      margin: 0;
+      color: #363d43;
+      font-size: 14px;
+      line-height: 1.58;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .links a {
+      display: inline-flex;
+      min-height: 30px;
+      align-items: center;
+      padding: 4px 10px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      color: #25313a;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .source-table {
+      margin-top: 18px;
+      padding-top: 20px;
+      border-top: 3px solid var(--ink);
+    }
+
+    .source-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 22px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 14px;
+    }
+
+    .source-grid li {
+      padding: 0 0 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    @media (max-width: 820px) {
+      .digest,
+      .brief {
+        grid-template-columns: 1fr;
+      }
+
+      .source-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .keyword-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <span><a href="../"><strong>Nottia Weekly Newsletter</strong></a> / 2026년 11월 17일 25호</span>
+      <span>2026-11-11 - 2026-11-17</span>
+    </div>
+
+    <header class="hero">
+      <div>
+        <h1>AI가 결제하고, 회의에 들어오고, 업무 화면을 움직이기 시작한 주</h1>
+        <p class="subtitle">Nottia Weekly Newsletter 25호는 결제와 회의, 의료 업무처럼 실제 행동이 일어나는 화면으로 AI가 들어온 변화와, 그 행동을 통제하는 승인·권한·검증 경계를 살펴봅니다.</p>
+      </div>
+    </header>
+
+    <section class="digest">
+      <div class="glance">
+        <h2 class="section-title">This Week in 4 Lines</h2>
+        <ol>
+          <li>ChatGPT Wallet은 결제 전에 품목·금액·카드를 보여주고 사용자의 생체 인증을 받은 뒤 구매를 진행합니다.</li>
+          <li>Claude Meetings와 OpenAI의 의료용 컴퓨터 사용 에이전트는 회의와 기존 업무 화면 안에서 문서 작성과 다단계 작업을 이어갑니다.</li>
+          <li>Gemini 4 Hydrogen과 Decisions API는 긴 에이전트 작업과 빠른 선택 판단을 서로 다른 모델 경로로 나눴습니다.</li>
+          <li>A2UI, Agent Skills, Private Inference는 에이전트의 화면·반복 절차·사내 모델 연결을 재사용 가능한 개발 요소로 바꿉니다.</li>
+        </ol>
+      </div>
+      <div class="editorial">
+        <h2 class="section-title">Editorial Note</h2>
+        <p>이번 주의 공통점은 AI가 답을 만드는 데서 멈추지 않고 결제, 회의, 병원 소프트웨어 같은 실제 업무 표면에서 행동하기 시작했다는 점입니다. 행동 범위가 넓어질수록 좋은 모델 하나보다 누가 승인하는지, 어떤 시스템에 접근하는지, 어디서 멈추고 기록을 남기는지가 더 중요해집니다. 이제 제품의 완성도는 능력뿐 아니라 권한과 검증을 얼마나 이해하기 쉽게 설계했는지로도 판단해야 합니다.</p>
+      </div>
+    </section>
+
+    <section class="brief-list" aria-label="Briefing list">
+      <article class="brief">
+        <div class="label">
+          <span class="badge rust">01 Icebreaker</span>
+          <span class="signal">선정 이유: 소비자 승인 경계</span>
+        </div>
+        <div>
+          <h2>ChatGPT Wallet, 에이전트 결제를 생체 인증 뒤에 둔다</h2>
+          <div class="brief-body">
+            <p>OpenAI는 ChatGPT의 dot이 상품이나 호텔을 찾은 뒤 사용자가 직접 승인하면 결제까지 이어가는 Wallet을 공개했습니다. 카드 정보를 에이전트나 판매자에게 그대로 주지 않고, 구매 직전의 확인과 생체 인증을 사람에게 남긴 구조가 핵심입니다.</p>
+            <div class="keyword-cards" aria-label="ChatGPT Wallet 핵심 키워드">
+              <div class="keyword-card">
+                <strong class="keyword-title">결제 직전 사람이 다시 본다</strong>
+                <p>에이전트가 결제하기 전에 판매자, 품목, 총액, 사용할 카드를 보여줍니다. 사용자는 Face ID나 Touch ID 같은 생체 인증으로 최종 승인합니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">실제 카드번호는 숨긴다</strong>
+                <p>Wallet은 결제용 대체 자격 증명을 발급해 실제 카드 정보를 에이전트와 판매자에게 숨깁니다. 적격 거래의 카드 혜택과 분쟁 보호는 유지됩니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">미국 Pro부터 순차 적용</strong>
+                <p>미국 발행 적격 카드와 미국 청구 주소를 가진 18세 이상 ChatGPT Pro 사용자의 dots에서 점진적으로 제공됩니다. 전 세계 일반 공개 기능은 아닙니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">승인해도 주문 완료는 별도 확인</strong>
+                <p>일부 사이트는 에이전트 구매를 지원하지 않을 수 있고, 승인 자체가 주문 확정을 뜻하지 않습니다. 판매자의 최종 확인 메시지를 다시 확인해야 합니다.</p>
+              </div>
+            </div>
+          </div>
+          <div class="links">
+            <a href="https://openai.com/index/introducing-chatgpt-wallet/">OpenAI ChatGPT Wallet</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="brief">
+        <div class="label">
+          <span class="badge">02 Main</span>
+          <span class="signal">선정 이유: 회의 중 공동 작업</span>
+        </div>
+        <div>
+          <h2>Claude Meetings, 회의가 끝나기 전에 문서와 화이트보드를 만든다</h2>
+          <div class="brief-body">
+            <p>Claude가 Google Meet에 눈에 보이는 참가자로 들어와 대화를 따라가고, 질문에 답하고, 회의 중 문서와 화이트보드를 함께 만드는 Meetings 베타를 시작했습니다. 회의록 자동화보다 한 단계 더 나아가 대화 중 실제 산출물을 함께 만드는 흐름입니다.</p>
+            <div class="keyword-cards" aria-label="Claude Meetings 핵심 키워드">
+              <div class="keyword-card">
+                <strong class="keyword-title">말하는 동안 산출물이 생긴다</strong>
+                <p>참가자는 음성이나 채팅으로 Claude에게 질문하고 문서·화이트보드 수정을 요청할 수 있습니다. Claude는 기본적으로 글로 답하며 연결 도구 사용에는 권한이 필요합니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">외부인이 있으면 기본 불참</strong>
+                <p>조직 외부인이 초대된 회의에는 기본적으로 참여하지 않고, 도중에 외부인이 들어오면 퇴장합니다. 관리자가 외부 회의 참여를 허용할 수 있습니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">음성 대신 기록을 저장</strong>
+                <p>회의 뒤 전사, 요약, 화면 설명과 만든 산출물을 저장하고 음성 파일은 저장하지 않습니다. 참여자에게 전사 동의를 먼저 받는 절차가 필요합니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">Team·Enterprise 베타</strong>
+                <p>현재 Google Meet을 지원하며 Team과 Enterprise에 순차 적용됩니다. ZDR, HIPAA-ready, 고객 관리 암호화 키를 쓰는 일부 조직은 베타에서 제외됩니다.</p>
+              </div>
+            </div>
+          </div>
+          <div class="links">
+            <a href="https://claude.com/resources/articles/claude-meetings">Anthropic Claude Meetings</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="brief">
+        <div class="label">
+          <span class="badge">02 Main</span>
+          <span class="signal">선정 이유: 빠른 에이전트 실행</span>
+        </div>
+        <div>
+          <h2>Gemini 4 Hydrogen, 깊은 추론과 빠른 실행을 같은 세션에서 나눈다</h2>
+          <div class="brief-body">
+            <p>Google은 빠른 코딩과 에이전트 실행을 위한 Gemini 4 Hydrogen을 공개했습니다. 어려운 계획은 Carbon·Argon에 맡기고 반복 실행은 Hydrogen으로 전환하는 다중 모델 흐름을 제품 안에서 구체화했습니다.</p>
+            <div class="keyword-cards" aria-label="Gemini 4 Hydrogen 핵심 키워드">
+              <div class="keyword-card">
+                <strong class="keyword-title">100만 토큰 문맥</strong>
+                <p>최대 100만 토큰 문맥을 지원하고 입력은 100만 토큰당 1.50달러, 출력은 7.50달러입니다. 긴 저장소를 다루더라도 실제 비용은 사용량과 캐시 조건을 따로 봐야 합니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">Orchestrator가 모델을 바꿔 쓴다</strong>
+                <p>Google Antigravity의 Orchestrator는 같은 세션에서 Carbon과 Hydrogen을 전환합니다. 계획과 실행에 같은 모델을 고정하지 않는 운영 방식입니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">할당량 24% 절감 사례</strong>
+                <p>Google의 Terminal-Bench 4.0 자체 실험에서는 Carbon 단독과 비슷한 성공률로 평균 할당량을 24% 줄이고 완료 시간을 19% 단축했습니다. 공급사 실험 결과입니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">AI Studio부터 Search까지</strong>
+                <p>Google AI Studio 전 등급, Gemini API, 기업용 Gemini, Gemini 앱과 Search 등에 제공됩니다. Antigravity의 제공 범위는 구독 등급에 따라 다릅니다.</p>
+              </div>
+            </div>
+          </div>
+          <div class="links">
+            <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/">Google Gemini 4 Hydrogen</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="brief">
+        <div class="label">
+          <span class="badge">02 Main</span>
+          <span class="signal">선정 이유: 빠른 선택 판단</span>
+        </div>
+        <div>
+          <h2>Gemini Decisions API, 긴 답변 대신 1,000개 질문을 한 번에 점수화한다</h2>
+          <div class="brief-body">
+            <p>Google은 글을 생성하는 대신 정해진 후보에 확률과 신뢰도를 매기는 Gemini Decisions API를 공개했습니다. 도구 선택, 정책 검사, 모델 라우팅처럼 답의 범위가 정해진 판단을 빠르고 저렴하게 분리하는 용도입니다.</p>
+            <div class="keyword-cards" aria-label="Gemini Decisions API 핵심 키워드">
+              <div class="keyword-card">
+                <strong class="keyword-title">최대 1,000개 질문을 한 번에</strong>
+                <p>하나의 입력에 예·아니오, 선택형, 루브릭 점수 질문을 최대 1,000개 붙일 수 있습니다. 텍스트·이미지·오디오·영상·PDF를 함께 처리합니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">150~250ms로 확률을 반환</strong>
+                <p>토큰을 한 글자씩 생성하지 않고 후보를 한 번에 점수화해 종단 지연 150~250ms를 제시했습니다. 실제 네트워크와 애플리케이션 지연은 별도입니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">입력 100만 토큰당 0.10달러</strong>
+                <p>입력 비용은 100만 토큰당 0.10달러이고 출력 토큰 비용은 없습니다. 반복 분류와 라우팅을 생성 모델에서 떼어낼 때 비용 구조가 단순해집니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">정답 후보가 닫혀 있을 때만</strong>
+                <p>설명 작성이나 열린 탐색을 대신하는 모델이 아닙니다. 후보 정의가 틀리면 빠른 점수화도 좋은 결정이 되지 않으므로 규칙과 임계값 검증이 필요합니다.</p>
+              </div>
+            </div>
+          </div>
+          <div class="links">
+            <a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/">Google Gemini Decisions API</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="brief">
+        <div class="label">
+          <span class="badge">02 Main</span>
+          <span class="signal">선정 이유: 기존 화면을 넘는 에이전트</span>
+        </div>
+        <div>
+          <h2>OpenAI 의료 에이전트, EHR과 보험 포털 사이를 직접 움직인다</h2>
+          <div class="brief-body">
+            <p>OpenAI는 의료진이 쓰는 EHR과 보험사 포털을 클릭하고 입력하며 진료·행정 단계를 이어가는 컴퓨터 사용 에이전트를 공개했습니다. API가 없는 오래된 시스템까지 연결할 수 있지만, 의료 판단과 제출 권한은 사람의 검토와 감사 기록 안에 두는 구조입니다.</p>
+            <div class="keyword-cards" aria-label="OpenAI 의료 컴퓨터 사용 에이전트 핵심 키워드">
+              <div class="keyword-card">
+                <strong class="keyword-title">MRI 승인 요청까지 이어서 준비</strong>
+                <p>환자 기록을 읽어 주문과 답변 초안을 만들고 보험 포털의 사전 승인 요청을 준비하는 흐름을 시연했습니다. 최종 임상 판단과 제출 단계는 담당자가 검토합니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">임상 작업 325건 중 99% 안전 평가</strong>
+                <p>의사가 검토한 325개 작업의 99%가 안전하다고 평가됐고, 646개 평가의 93%가 매우 또는 극도로 유용하다고 답했습니다. OpenAI가 설계·보고한 평가입니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">Luna는 작업당 8.5센트</strong>
+                <p>HealthAdminBench에서 GPT-6 Luna는 루브릭 점수 91.8%를 기록했고 Astra보다 비용이 98% 낮은 작업당 8.5센트였습니다. 최대 추론 설정의 벤치마크 결과입니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">BAA·승인·감사 로그가 전제</strong>
+                <p>ChatGPT for Healthcare·Clinicians와 API에서 제공됩니다. 보호 건강정보를 다루려면 BAA 대상 서비스와 보안·보존 설정, 역할별 접근과 감사 로그가 필요합니다.</p>
+              </div>
+            </div>
+          </div>
+          <div class="links">
+            <a href="https://openai.com/index/advancing-computer-use-for-healthcare-teams/">OpenAI healthcare computer-use agents</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="brief">
+        <div class="label">
+          <span class="badge">03 Dev</span>
+          <span class="signal">선정 이유: 대화형 UI 표준화</span>
+        </div>
+        <div>
+          <h2>A2UI 1.0, 에이전트 답변을 폼·차트·승인 화면으로 그린다</h2>
+          <div class="brief-body">
+            <p>Google은 에이전트가 긴 텍스트 대신 인터랙티브 화면을 설명하고, 앱이 자기 디자인 시스템의 네이티브 컴포넌트로 그리는 A2UI 1.0을 공개했습니다. 확인과 수정이 필요한 에이전트 작업을 대화 안의 실제 UI로 옮깁니다.</p>
+            <div class="keyword-cards" aria-label="A2UI 1.0 핵심 키워드">
+              <div class="keyword-card">
+                <strong class="keyword-title">한 번 정의해 여러 화면에 렌더링</strong>
+                <p>React·Angular·Lit, Flutter, SwiftUI용 공개 렌더러와 Python·TypeScript·Dart용 에이전트 SDK를 제공합니다. 같은 응답을 웹·모바일·데스크톱에 맞게 그릴 수 있습니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">앱이 허용한 컴포넌트만 쓴다</strong>
+                <p>모델이 임의 HTML을 만드는 대신 앱이 등록한 구성 요소를 조합합니다. 서버 데이터 바인딩을 사용하면 민감한 값을 모델에 직접 보내지 않을 수 있습니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">선택 화면에서 바로 함수 호출</strong>
+                <p>1.0은 양방향 함수 호출을 추가해 예약 가능 여부처럼 화면의 선택과 백엔드 확인을 연결합니다. 접근성 정보와 확장 메타데이터도 포함합니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">MCP Apps와 함께 사용</strong>
+                <p>웹과 Flutter 렌더러는 MCP Apps 안에서도 동작해 Claude·Gemini 같은 호스트에 화면을 표시할 수 있습니다. Jetpack Compose의 1.0 지원은 아직 예정 상태입니다.</p>
+              </div>
+            </div>
+          </div>
+          <div class="links">
+            <a href="https://developers.googleblog.com/a2ui-10-build-delightful-fast-reliable-agentic-experiences/">Google A2UI 1.0</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="brief">
+        <div class="label">
+          <span class="badge">03 Dev</span>
+          <span class="signal">선정 이유: 반복 판단의 재사용</span>
+        </div>
+        <div>
+          <h2>Agent Skills, 반복해서 설명하던 팀의 판단을 파일로 남긴다</h2>
+          <div class="brief-body">
+            <p>GitHub는 반복 업무의 기준과 절차를 <code>SKILL.md</code> 중심의 버전 관리 디렉터리로 만들고 여러 에이전트에서 재사용하는 실무 패턴을 공개했습니다. 대화에 묻히던 팀 지식을 검토 가능한 작업 계약으로 바꾸는 접근입니다.</p>
+            <div class="keyword-cards" aria-label="Agent Skills 핵심 키워드">
+              <div class="keyword-card">
+                <strong class="keyword-title">한 가지 일과 종료 조건부터</strong>
+                <p>좋은 스킬은 언제 쓰는지, 무엇을 입력받고 어떤 결과를 내는지 범위를 좁힙니다. 릴리스·마이그레이션·검증처럼 반복 가능하고 경계가 있는 일에 적합합니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">스킬은 권한을 주지 않는다</strong>
+                <p>데이터베이스 조회 방법을 적어도 접속 권한이 생기지는 않습니다. 모델·도구·자격 증명·권한은 실행 호스트가 따로 제공하고 통제해야 합니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">프로젝트 사실은 manifest로 분리</strong>
+                <p>스키마와 플랫폼 같은 프로젝트별 정보는 manifest에 두고, 팀의 기준은 스킬에 둡니다. 발견한 기존 패턴을 자동으로 규칙이라고 단정하지 않게 합니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">지시와 검증은 다른 층</strong>
+                <p>스킬은 작업 방식을 안내하고 테스트·CI·사람 승인은 결과를 검증합니다. 머지나 배포를 막아야 하는 규칙은 저장소의 보호 설정에 둬야 합니다.</p>
+              </div>
+            </div>
+          </div>
+          <div class="links">
+            <a href="https://github.blog/ai-and-ml/github-copilot/build-once-run-on-any-agent-a-practical-guide-to-agent-skills/">GitHub guide to Agent Skills</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="brief">
+        <div class="label">
+          <span class="badge">03 Dev</span>
+          <span class="signal">선정 이유: 사내 모델 연결</span>
+        </div>
+        <div>
+          <h2>Vercel AI Gateway, 자체 모델을 공개 모델과 같은 호출 경로에 놓는다</h2>
+          <div class="brief-body">
+            <p>Vercel은 자체 호스팅하거나 미세조정한 모델의 추론 엔드포인트를 AI Gateway에 등록하는 Private Inference를 공개했습니다. 애플리케이션은 공개 카탈로그 모델과 같은 인증·API·로그 경로로 사내 모델을 호출할 수 있습니다.</p>
+            <div class="keyword-cards" aria-label="Vercel Private Inference 핵심 키워드">
+              <div class="keyword-card">
+                <strong class="keyword-title">사내 모델도 같은 SDK로 호출</strong>
+                <p>조직의 엔드포인트를 Gateway 모델로 등록하면 기존 AI SDK와 API 형식을 그대로 사용할 수 있습니다. 모델별 연결 코드를 줄이는 방향입니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">등록한 팀에만 표시</strong>
+                <p>Private Inference 모델은 등록한 팀의 Gateway 안에만 나타납니다. 공개 카탈로그에 노출되지 않아 내부·전용 모델 경계를 유지합니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">공개 모델을 fallback으로</strong>
+                <p>자체 엔드포인트가 실패할 때 카탈로그 모델로 넘기는 대체 경로를 선택적으로 구성할 수 있습니다. 민감한 요청은 fallback 허용 범위를 별도로 정해야 합니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">게이트웨이가 보안 정책을 대신하지 않는다</strong>
+                <p>통합 인증과 로그가 데이터 보관·지역·모델 공급자의 정책까지 통일하는 것은 아닙니다. 각 엔드포인트의 전송과 보존 조건을 따로 확인해야 합니다.</p>
+              </div>
+            </div>
+          </div>
+          <div class="links">
+            <a href="https://vercel.com/changelog/ai-gateway-now-supports-private-inference">Vercel AI Gateway Private Inference</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="brief">
+        <div class="label">
+          <span class="badge green">04 Research</span>
+          <span class="signal">선정 이유: 선택·기억·에이전트 연구 5선</span>
+        </div>
+        <div>
+          <h2>이번 주 연구 노트: 정답보다 선택의 신뢰성과 작업 상태를 본다</h2>
+          <div class="brief-body">
+            <p>이번 주 논문은 선택지가 바뀌어도 판단이 유지되는지, 모델이 다음 하위 목표를 어디에 담는지, 시각 힌트와 작은 상태 공간이 추론을 어떻게 바꾸는지, 에이전트가 다른 에이전트를 만들 수 있는지를 살펴봅니다.</p>
+            <div class="keyword-cards" aria-label="이번 주 연구 노트 핵심 키워드">
+              <div class="keyword-card">
+                <strong class="keyword-title">SO-Arena: 점수 1위가 신뢰성 1위는 아니다</strong>
+                <p>11개 분야 21개 모델에서 선택지를 바꾸거나 정답을 없애자 종합 성적 1위 모델의 신뢰성 순위는 7위였습니다. 벤치마크 내부 결과이며 일반 능력 전체의 순위는 아닙니다. <a href="https://arxiv.org/abs/2611.15777">arXiv</a></p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">Goal Encoding: 다음 하위 목표를 담는 헤드</strong>
+                <p>설계된 다단계 코딩 과제에서 소수 어텐션 헤드가 다음 하위 목표를 표현했고 다른 프로그래밍 언어 환경에서도 같은 연산 신호가 나타났습니다. 실제 대규모 저장소로의 일반화는 남은 과제입니다. <a href="https://arxiv.org/abs/2611.17297">arXiv</a></p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">Visual Cipher: 힌트가 7.8%를 55.6%로</strong>
+                <p>선화에 숨은 규칙을 찾는 40개 퍼즐에서 8개 모델을 평가했습니다. 힌트 실험은 10개 문제에 한정됐으므로 큰 상승폭을 전체 벤치마크 결과로 확대하면 안 됩니다. <a href="https://arxiv.org/abs/2611.16861">arXiv</a></p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">Recursive State: 64차원 상태로 단서를 보관</strong>
+                <p>GPT-2 small을 고정한 4턴 가설 추론에서 이전 단서를 64차원 상태에만 보관해 89.1%를 기록했습니다. 제한된 합성 과제의 결과이며 새 암호어 재현은 드물었습니다. <a href="https://arxiv.org/abs/2611.16375">arXiv</a></p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">Singularity-Bench: 에이전트가 에이전트를 만든다</strong>
+                <p>7개 모델이 만든 11개 에이전트를 같은 하드웨어와 6개 구현 과제로 비교했습니다. 일부가 인간 설계 기준선을 맞췄다는 저자 결과이지 일반적 자기개선이나 특이점의 증명은 아닙니다. <a href="https://arxiv.org/abs/2611.16591">arXiv</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="source-table">
+      <h2 class="section-title">Source List</h2>
+      <ul class="source-grid">
+        <li><a href="https://openai.com/index/introducing-chatgpt-wallet/">OpenAI: ChatGPT Wallet</a></li>
+        <li><a href="https://claude.com/resources/articles/claude-meetings">Anthropic: Claude Meetings</a></li>
+        <li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/">Google: Gemini 4 Hydrogen</a></li>
+        <li><a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/">Google: Gemini Decisions API</a></li>
+        <li><a href="https://openai.com/index/advancing-computer-use-for-healthcare-teams/">OpenAI: Healthcare computer-use agents</a></li>
+        <li><a href="https://developers.googleblog.com/a2ui-10-build-delightful-fast-reliable-agentic-experiences/">Google Developers: A2UI 1.0</a></li>
+        <li><a href="https://github.blog/ai-and-ml/github-copilot/build-once-run-on-any-agent-a-practical-guide-to-agent-skills/">GitHub: Agent Skills guide</a></li>
+        <li><a href="https://vercel.com/changelog/ai-gateway-now-supports-private-inference">Vercel: AI Gateway Private Inference</a></li>
+        <li><a href="https://arxiv.org/abs/2611.15777">arXiv: SO-Arena</a></li>
+        <li><a href="https://arxiv.org/abs/2611.17297">arXiv: Goal Encoding in LLMs</a></li>
+        <li><a href="https://arxiv.org/abs/2611.16861">arXiv: Visual Cipher Bench</a></li>
+        <li><a href="https://arxiv.org/abs/2611.16375">arXiv: Recursive State-Augmented Language Models</a></li>
+        <li><a href="https://arxiv.org/abs/2611.16591">arXiv: Singularity-Bench</a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
