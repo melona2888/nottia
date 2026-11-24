@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nottia Weekly Newsletter - 2026-11-24</title>
+  <style>
+    :root {
+      --ink: #151718;
+      --sub: #5d646b;
+      --line: #d8dde2;
+      --bg: #f6f7f4;
+      --panel: #ffffff;
+      --tint: #eef4f2;
+      --blue: #255e7c;
+      --green: #286f58;
+      --rust: #8a5636;
+      --soft-blue: #e8f1f5;
+      --soft-green: #e9f3ee;
+      --soft-rust: #f4ece5;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Malgun Gothic", "맑은 고딕", Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.62;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(37, 94, 124, 0.28);
+    }
+
+    a:hover {
+      border-bottom-color: var(--blue);
+    }
+
+    code {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .wrap {
+      width: min(1080px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 30px 0 58px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-top: 3px solid var(--ink);
+      border-bottom: 1px solid var(--line);
+      color: var(--sub);
+      font-size: 13px;
+    }
+
+    .topbar strong {
+      color: var(--ink);
+    }
+
+    .hero {
+      padding: 34px 0 28px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 760px;
+      font-size: clamp(34px, 5.5vw, 68px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 16px 0 0;
+      max-width: 720px;
+      color: #343a40;
+      font-size: 17px;
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      color: var(--sub);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .digest {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 22px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .glance,
+    .editorial {
+      padding: 20px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+    }
+
+    .glance ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .glance li + li {
+      margin-top: 10px;
+    }
+
+    .editorial p {
+      margin: 0;
+      color: #353b41;
+    }
+
+    .brief-list {
+      display: grid;
+      gap: 14px;
+      padding: 24px 0;
+    }
+
+    .brief {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 18px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .label {
+      display: grid;
+      align-content: start;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      width: fit-content;
+      min-height: 25px;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: #263036;
+      background: var(--soft-blue);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .badge.green {
+      background: var(--soft-green);
+      color: var(--green);
+    }
+
+    .badge.rust {
+      background: var(--soft-rust);
+      color: var(--rust);
+    }
+
+    .signal {
+      color: var(--sub);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .brief h2 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.28;
+      letter-spacing: 0;
+    }
+
+    .brief-body p,
+    .brief p {
+      margin: 10px 0 0;
+      color: #363d43;
+      font-size: 15px;
+    }
+
+    .brief-body p:first-child {
+      margin-top: 10px;
+    }
+
+    .brief-body p + p {
+      margin-top: 8px;
+    }
+
+    .keyword-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0 0;
+    }
+
+    .keyword-card {
+      min-height: 118px;
+      padding: 14px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--blue);
+    }
+
+    .keyword-title {
+      display: block;
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .keyword-card p {
+      margin: 0;
+      color: #363d43;
+      font-size: 14px;
+      line-height: 1.58;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .links a {
+      display: inline-flex;
+      min-height: 30px;
+      align-items: center;
+      padding: 4px 10px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      color: #25313a;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .source-table {
+      margin-top: 18px;
+      padding-top: 20px;
+      border-top: 3px solid var(--ink);
+    }
+
+    .source-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 22px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 14px;
+    }
+
+    .source-grid li {
+      padding: 0 0 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    @media (max-width: 820px) {
+      .digest,
+      .brief {
+        grid-template-columns: 1fr;
+      }
+
+      .source-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .keyword-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <span><a href="../"><strong>Nottia Weekly Newsletter</strong></a> / 2026년 11월 24일 26호</span>
+      <span>2026-11-18 - 2026-11-24</span>
+    </div>
+
+    <header class="hero">
+      <div>
+        <h1>AI가 함께 만들고, 화면을 움직이고, 완료를 증명하기 시작한 주</h1>
+        <p class="subtitle">Nottia Weekly Newsletter 26호는 대화와 생성에 머물던 AI가 공동 문서, 인터랙티브 세계, 데스크톱 작업으로 이동한 변화와, 그 결과를 끝까지 검증하는 개발 흐름을 살펴봅니다.</p>
+      </div>
+    </header>
+
+    <section class="digest">
+      <div class="glance">
+        <h2 class="section-title">This Week in 4 Lines</h2>
+        <ol>
+          <li>Genie 4는 만든 세계 안에서 날씨와 인물, 소리를 실시간으로 바꾸는 인터랙티브 생성 경험을 열었습니다.</li>
+          <li>GPT-6.2의 Chat 탭 확대와 Gemini 4 Neon은 긴 지시를 따르고 작업을 마무리하는 능력을 모델 선택의 기준으로 내세웠습니다.</li>
+          <li>ChatGPT Space와 Gemini의 Mac 컴퓨터 사용은 AI를 공동 문서와 실제 앱 사이에서 움직이는 작업자로 확장했습니다.</li>
+          <li>Tool Retrieval, Sashiko, GitHub Event Streams는 도구 선택·코드 검토·대기 작업을 더 작고 검증 가능한 단계로 나눴습니다.</li>
+        </ol>
+      </div>
+      <div class="editorial">
+        <h2 class="section-title">Editorial Note</h2>
+        <p>이번 주의 변화는 AI가 무엇을 생성했는지보다 그 결과가 실제 작업 안에서 어떻게 이어지는지에 초점이 맞춰졌다는 점입니다. 공동 문서는 계속 갱신되고, 데스크톱 에이전트는 앱을 넘나들며, 개발 도구는 필요한 스키마와 이벤트만 불러옵니다. 작업 범위가 길어질수록 모델의 한 번 좋은 답보다 중간 수정, 권한 확인, 완료 조건, 실행 근거를 남기는 설계가 더 중요해집니다.</p>
+      </div>
+    </section>
+
+    <section class="brief-list" aria-label="Briefing list">
+      <article class="brief">
+        <div class="label">
+          <span class="badge rust">01 Icebreaker</span>
+          <span class="signal">선정 이유: 인터랙티브 생성</span>
+        </div>
+        <div>
+          <h2>Genie 4, 만든 세계 안에서 날씨와 인물까지 바꾼다</h2>
+          <div class="brief-body">
+            <p>Google은 Project Genie에 Genie 4를 넣어 사용자가 브라우저에서 세계를 만들고, 그 안을 이동하며, 진행 중인 장면을 다시 지시할 수 있게 했습니다. 생성물의 단위가 한 장의 이미지나 고정 영상에서 탐색하고 수정하는 공간으로 넓어진 변화입니다.</p>
+            <div class="keyword-cards" aria-label="Genie 4 핵심 키워드">
+              <div class="keyword-card">
+                <strong class="keyword-title">걷는 중에 세계를 다시 쓴다</strong>
+                <p>이동 중 새 프롬프트를 입력해 날씨를 바꾸거나 인물을 추가하고 행동 방향을 돌릴 수 있습니다. 처음 만든 장면을 버리지 않고 실시간으로 이어서 편집합니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">영상과 소리가 함께 반응</strong>
+                <p>Genie 4는 환경음, 효과음, 인물 대화를 장면 변화에 맞춰 생성합니다. 시각 세계와 별도 오디오를 붙이는 대신 같은 진행 흐름 안에서 다룹니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">에이전트가 세계 제작을 돕는다</strong>
+                <p>Project Genie agent가 대화로 공간 구성을 돕고, 완성한 세계는 커뮤니티 갤러리에 공개해 다른 사용자가 탐색하고 리믹스할 수 있습니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">Ultra 우선, Pro는 대기 명단</strong>
+                <p>자격을 갖춘 Google AI Ultra 구독자에게 순차 제공됩니다. Pro 사용자는 대기 명단에 참여할 수 있는 실험적 접근 단계입니다.</p>
+              </div>
+            </div>
+          </div>
+          <div class="links">
+            <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/">Google Project Genie update</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="brief">
+        <div class="label">
+          <span class="badge">02 Main</span>
+          <span class="signal">선정 이유: 일상 대화 품질</span>
+        </div>
+        <div>
+          <h2>GPT-6.2, 전문 모델의 개선을 Chat 탭의 일상 대화로 옮긴다</h2>
+          <div class="brief-body">
+            <p>OpenAI는 GPT-6.2 Sol을 ChatGPT의 일반 대화에 맞게 조정해 Chat 탭에 확대했습니다. 복잡한 지시와 이미지 이해, 웹 정보 탐색을 개선하면서 Work와 Codex의 모델 변경과는 분리한 업데이트입니다.</p>
+            <div class="keyword-cards" aria-label="GPT-6.2 Chat 핵심 키워드">
+              <div class="keyword-card">
+                <strong class="keyword-title">복잡한 지시 이행 78.1%</strong>
+                <p>OpenAI 내부 Chat 탭 평가에서 어려운 지시 이행률은 GPT-6의 62.5%에서 78.1%로 올랐습니다. 공급사 내부 평가이므로 실제 업무별 확인은 별도입니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">이미지 이해 47.4%에서 71.7%</strong>
+                <p>공유한 이미지에 답하는 내부 평가 점수가 상승했습니다. 문서 캡처나 사진을 함께 두고 묻는 일상 흐름에서 체감할 수 있는 개선 축입니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">답 뒤의 다음 행동을 제안</strong>
+                <p>가격 비교처럼 조건이 많은 질문을 정리하고, 필요한 경우 가격 하락 알림 같은 후속 작업을 제안하도록 조정됐습니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">Chat만 바뀌고 Work·Codex는 그대로</strong>
+                <p>Plus·Pro·Business·Enterprise의 Chat 탭에 전 세계 순차 적용됩니다. Enterprise는 관리자 설정에 따르며 이번 업데이트로 Work와 Codex 모델은 바뀌지 않습니다.</p>
+              </div>
+            </div>
+          </div>
+          <div class="links">
+            <a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes">OpenAI ChatGPT release notes</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="brief">
+        <div class="label">
+          <span class="badge">02 Main</span>
+          <span class="signal">선정 이유: 공동 작업 공간</span>
+        </div>
+        <div>
+          <h2>ChatGPT Space, 결과물을 대화 밖의 공동 페이지로 옮긴다</h2>
+          <div class="brief-body">
+            <p>ChatGPT Space가 Plus 사용자까지 확대되며 페이지와 프레젠테이션을 만들고 다른 사람과 함께 고치는 작업 공간이 됐습니다. 한 번 생성한 파일을 내려받는 대신 댓글, 연결 앱, 자동 갱신이 이어지는 결과물로 다룹니다.</p>
+            <div class="keyword-cards" aria-label="ChatGPT Space 핵심 키워드">
+              <div class="keyword-card">
+                <strong class="keyword-title">페이지와 슬라이드를 함께 편집</strong>
+                <p>인터랙티브 페이지와 프레젠테이션을 만들고 Space 접근 권한이 있는 사람을 초대해 같은 결과물을 계속 수정할 수 있습니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">연결 앱으로 내용이 계속 바뀐다</strong>
+                <p>Slack 같은 연결 앱과 도구의 정보를 바탕으로 페이지와 슬라이드를 자동 갱신할 수 있습니다. 정적인 문서보다 살아 있는 작업판에 가깝습니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">댓글에서 ChatGPT를 부른다</strong>
+                <p>댓글에 ChatGPT를 태그해 수정을 요청할 수 있고 dot도 공동 작업자로 초대할 수 있습니다. 사람과 에이전트가 같은 산출물에서 교대합니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">공개 링크는 아직 없다</strong>
+                <p>18세 이상 Plus 사용자에게 전 세계 순차 적용됩니다. 공유 결과를 열려면 권한과 Space 접근 계정이 필요하고 Free 사용자는 열 수 없습니다.</p>
+              </div>
+            </div>
+          </div>
+          <div class="links">
+            <a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes">OpenAI ChatGPT Space rollout</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="brief">
+        <div class="label">
+          <span class="badge">02 Main</span>
+          <span class="signal">선정 이유: 긴 작업의 균형</span>
+        </div>
+        <div>
+          <h2>Gemini 4 Neon, 깊은 추론과 작업 완료 비용 사이를 겨냥한다</h2>
+          <div class="brief-body">
+            <p>Google은 복잡한 코딩, 지식 업무, 과학 작업을 빠르게 끝내는 중간 선택지로 Gemini 4 Neon을 공개했습니다. 가장 큰 모델만 고르는 대신 긴 문맥, 수정 대응, 추론 수준, 비용을 작업별로 조절하는 방향입니다.</p>
+            <div class="keyword-cards" aria-label="Gemini 4 Neon 핵심 키워드">
+              <div class="keyword-card">
+                <strong class="keyword-title">100만 토큰 문맥</strong>
+                <p>문서, 표, 차트, 오디오, 영상을 한 문맥에서 다루며 최대 100만 토큰을 지원합니다. 큰 문맥이 결과의 정확성을 자동 보장하지는 않습니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">입력 3달러, 출력 15달러</strong>
+                <p>100만 토큰당 입력 3달러, 캐시 입력 0.15달러, 출력 15달러입니다. 실제 작업당 비용은 추론 수준과 사용 토큰을 함께 봐야 합니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">중간 수정에 다시 맞춘다</strong>
+                <p>Google은 작업 도중 사용자가 방향을 바꿨을 때 대응하는 조향성과 다단계 지시 이행을 강조했습니다. 관련 순위와 오류율은 공급사·제3자 벤치마크 결과입니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">API부터 소비자 앱까지</strong>
+                <p>Gemini API 유료 티어와 AI Studio의 Pro·Ultra, 기업용 Gemini, Google Antigravity, Gemini 앱에 순차 제공됩니다. 각 제품의 구독·관리자 조건을 확인해야 합니다.</p>
+              </div>
+            </div>
+          </div>
+          <div class="links">
+            <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">Google Gemini 4 Neon</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="brief">
+        <div class="label">
+          <span class="badge">02 Main</span>
+          <span class="signal">선정 이유: 데스크톱 행동 경계</span>
+        </div>
+        <div>
+          <h2>Gemini의 Mac 컴퓨터 사용, 내 화면 옆에서 별도 작업창을 움직인다</h2>
+          <div class="brief-body">
+            <p>Gemini 앱이 로컬 파일, Mac 앱, 웹사이트를 넘나들며 클릭·입력·폼 작성을 수행하는 컴퓨터 사용 기능을 시작했습니다. 사용자의 주 화면과 커서를 빼앗지 않는 격리 창과 실시간 승인 경계를 제품의 중심에 뒀습니다.</p>
+            <div class="keyword-cards" aria-label="Gemini Mac 컴퓨터 사용 핵심 키워드">
+              <div class="keyword-card">
+                <strong class="keyword-title">별도 창에서 백그라운드 실행</strong>
+                <p>Gemini는 격리된 창에서 작업하고 사용자의 주 화면과 커서는 그대로 둡니다. 긴 자동화 중에도 사용자는 다른 일을 계속할 수 있습니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">파일·앱·웹을 한 흐름으로</strong>
+                <p>로컬 PDF의 값을 읽어 웹 폼을 채우거나 대시보드 자료를 슬라이드로 옮기는 식으로 여러 표면을 연결합니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">미리 보기·중지·승인을 남긴다</strong>
+                <p>접근할 앱을 사용자가 고르고, 진행 상황을 실시간으로 보며, 언제든 멈출 수 있습니다. 중요한 행동은 승인 뒤에 두는 구조입니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">미국 영어·Apple Silicon 한정</strong>
+                <p>미국의 18세 이상 개인 계정, Google AI Plus·Pro·Ultra에 영어로 순차 제공됩니다. Apple Silicon과 macOS Sequoia 15 이상이 필요해 한국 제공 기능은 아닙니다.</p>
+              </div>
+            </div>
+          </div>
+          <div class="links">
+            <a href="https://blog.google/innovation-and-ai/products/gemini-app/computer-use-mac/">Google Gemini computer use for Mac</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="brief">
+        <div class="label">
+          <span class="badge">03 Dev</span>
+          <span class="signal">선정 이유: 도구 문맥 절감</span>
+        </div>
+        <div>
+          <h2>Gemini Tool Retrieval, 수백 개 도구의 설명서를 필요할 때만 부른다</h2>
+          <div class="brief-body">
+            <p>Gemini Interactions API의 Tool Retrieval은 에이전트가 연결한 모든 함수 스키마를 매번 프롬프트에 넣지 않고, 현재 작업에 필요한 도구만 찾아 불러옵니다. 도구가 많아질수록 문맥과 선택 정확도를 함께 관리하는 방법입니다.</p>
+            <div class="keyword-cards" aria-label="Gemini Tool Retrieval 핵심 키워드">
+              <div class="keyword-card">
+                <strong class="keyword-title">스키마는 지연 로딩</strong>
+                <p><code>tool_search</code>와 <code>defer_loading: true</code>를 사용하면 함수의 전체 파라미터 스키마를 필요할 때만 문맥에 넣습니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">이름과 설명은 항상 보인다</strong>
+                <p>모델은 보류된 도구의 이름과 설명을 먼저 보고 후보를 고릅니다. 선택한 뒤 API가 전체 스키마를 불러와 같은 요청에서 함수를 호출합니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">MCP와 자체 레지스트리도 검색</strong>
+                <p>원격 MCP 서버의 도구를 지연 로딩하거나, 앱이 자체 검색·권한 필터를 실행하는 클라이언트 방식도 지원합니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">프리뷰, 절감률은 직접 측정</strong>
+                <p>Gemini 3.6 이상 모델의 Interactions API 프리뷰입니다. 별도 검색 요금은 없지만 불러온 스키마는 입력 토큰으로 계산되므로 실제 트래픽으로 비교해야 합니다.</p>
+              </div>
+            </div>
+          </div>
+          <div class="links">
+            <a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/">Google Gemini API Tool Retrieval</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="brief">
+        <div class="label">
+          <span class="badge">03 Dev</span>
+          <span class="signal">선정 이유: 코드 리뷰 근거</span>
+        </div>
+        <div>
+          <h2>Sashiko, 버그를 찾는 에이전트와 의심을 검증하는 에이전트를 나눈다</h2>
+          <div class="brief-body">
+            <p>Google은 Linux 패치를 검토하는 오픈소스 에이전트 시스템 Sashiko를 실제로 운영하며 얻은 설계 경험을 공개했습니다. 지적을 많이 만드는 것보다 각 의심을 다시 검증하고 근거 없는 경고를 줄이는 데 초점을 맞췄습니다.</p>
+            <div class="keyword-cards" aria-label="Sashiko 코드 리뷰 핵심 키워드">
+              <div class="keyword-card">
+                <strong class="keyword-title">diff 밖의 문맥부터 모은다</strong>
+                <p>Linux처럼 큰 코드베이스에서는 바뀐 줄만 봐서는 불변 조건을 판단하기 어렵습니다. 관련 코드와 변경 맥락을 먼저 모아 검토 입력을 만듭니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">최대 7개 전문 검토를 병렬화</strong>
+                <p>서로 다른 관점의 검토가 메모리 누수, 동시성, 보안 같은 의심점을 따로 제기합니다. 한 번의 긴 응답에 모든 판단을 몰아넣지 않습니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">의심점마다 다시 증명</strong>
+                <p>발견 후보를 분류한 뒤 개별 검증 단계에서 실제 버그인지 확인합니다. 배제한 의심도 근거를 남겨 조용히 버리는 결정을 추적합니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">운영 회고이지 자동 승인 도구는 아니다</strong>
+                <p>Sashiko는 앞서 Linux Foundation에 기증된 프로젝트이며 이번 글은 운영 경험 공개입니다. 최종 패치 판단과 책임은 여전히 유지관리자에게 남습니다.</p>
+              </div>
+            </div>
+          </div>
+          <div class="links">
+            <a href="https://cloud.google.com/blog/products/application-development/lessons-from-building-sashiko-an-agentic-code-review-system">Google Cloud Sashiko lessons</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="brief">
+        <div class="label">
+          <span class="badge">03 Dev</span>
+          <span class="signal">선정 이유: 이벤트 기반 에이전트</span>
+        </div>
+        <div>
+          <h2>GitHub CLI, 풀 리퀘스트를 반복 조회하지 않고 이벤트를 기다린다</h2>
+          <div class="brief-body">
+            <p>GitHub CLI 2.105.0의 <code>gh event listen</code>은 에이전트와 스크립트가 풀 리퀘스트 상태를 계속 조회하는 대신 필요한 변화가 올 때까지 스트림을 기다리게 합니다. 리뷰·CI 대기 루프를 더 작고 명시적인 단계로 바꿉니다.</p>
+            <div class="keyword-cards" aria-label="GitHub CLI Event Streams 핵심 키워드">
+              <div class="keyword-card">
+                <strong class="keyword-title">이벤트 한 줄을 JSON으로</strong>
+                <p>풀 리퀘스트 URL과 기다릴 이벤트를 주면 구독을 만들고 스트림을 열어 각 변화를 JSON 한 줄로 출력합니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">리뷰·충돌·체크 완료를 기다린다</strong>
+                <p>리뷰 제출, PR 상태와 헤드 변경, 병합 충돌, 체크 스위트 완료를 대상으로 지정할 수 있습니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">첫 이벤트 뒤 종료가 기본</strong>
+                <p><code>--count</code>로 개수를 정하고 <code>--follow</code>로 계속 듣거나 <code>--timeout</code>으로 중단할 수 있어 에이전트 루프의 종료 조건이 분명해집니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">프리뷰와 대기 명단이 전제</strong>
+                <p><code>gh event</code>와 GitHub.com Event Streams 모두 프리뷰이며 변경될 수 있습니다. 2.105.0 이상과 Event Streams 대기 명단 접근이 필요합니다.</p>
+              </div>
+            </div>
+          </div>
+          <div class="links">
+            <a href="https://github.blog/changelog/2026-11-18-wait-for-pull-request-events-with-github-cli/">GitHub CLI pull request events</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="brief">
+        <div class="label">
+          <span class="badge green">04 Research</span>
+          <span class="signal">선정 이유: 완료·기억·학습 연구 5선</span>
+        </div>
+        <div>
+          <h2>이번 주 연구 노트: 잘 답하는 AI에서, 기억하고 검증하며 끝내는 AI로</h2>
+          <div class="brief-body">
+            <p>이번 주 논문은 에이전트의 완료 기준, 여러 답변의 다양성, 데이터별 모델 비용, 학습할 경험의 선택, 긴 문맥을 보관하는 기억 구조를 다룹니다. 숫자 자체보다 무엇을 측정했고 어떤 조건에서 얻은 결과인지 함께 볼 만합니다.</p>
+            <div class="keyword-cards" aria-label="이번 주 연구 노트 핵심 키워드">
+              <div class="keyword-card">
+                <strong class="keyword-title">EverydayBench: 찾기가 아니라 완료를 평가</strong>
+                <p>생활·업무 8개 영역의 77개 과제에서 조건 충족, 당시 웹 근거, 최종 결과물 품질을 함께 검사했습니다. 23개 구성 중 최고 엄격 통과율도 54.55%였습니다. <a href="https://arxiv.org/abs/2611.25146">arXiv</a></p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">PoolDPP: 비슷한 답의 반복을 줄인다</strong>
+                <p>후보 답변의 품질과 의미적 차이를 함께 보고 여러 결과를 고릅니다. 개방형 생성과 모호한 text-to-SQL에서 품질·다양성의 균형 개선을 보고했습니다. <a href="https://arxiv.org/abs/2611.25003">arXiv</a></p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">TabBioMed: 최고 모델은 예산에 따라 달라진다</strong>
+                <p>94개 공개 바이오·의료 표형 데이터에서 23개 모델을 비교했습니다. 파운데이션 모델이 전체적으로 앞섰지만 비용·지연 조건에서는 트리와 조정 MLP가 경쟁력을 보였습니다. <a href="https://arxiv.org/abs/2611.23779">arXiv</a></p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">Experience Selection: 성공 기록도 골라서 학습</strong>
+                <p>4B 에이전트에서 학습 경험을 고르는 9개 방법을 비교했습니다. 그래디언트 기반 선택은 두 경험 풀에서 무작위보다 성공률이 8.25%p와 5.96%p 높았습니다. <a href="https://arxiv.org/abs/2611.27159">arXiv</a></p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">MemOnce: 100만 토큰 기억을 압축</strong>
+                <p>Qwen3.5-4B 실험에서 최종층의 일부 상태를 기억으로 보관해 100만 토큰 문맥의 메모리 상태 캐시를 1,313배 줄이고 프리필 지연을 6.9배 낮췄다고 보고했습니다. <a href="https://arxiv.org/abs/2611.27973">arXiv</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="source-table">
+      <h2 class="section-title">Source List</h2>
+      <ul class="source-grid">
+        <li><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/">Google: Project Genie update with Genie 4</a></li>
+        <li><a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes">OpenAI: ChatGPT release notes</a></li>
+        <li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/">Google: Gemini 4 Neon</a></li>
+        <li><a href="https://blog.google/innovation-and-ai/products/gemini-app/computer-use-mac/">Google: Gemini computer use for Mac</a></li>
+        <li><a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/">Google: Gemini API Tool Retrieval</a></li>
+        <li><a href="https://cloud.google.com/blog/products/application-development/lessons-from-building-sashiko-an-agentic-code-review-system">Google Cloud: Sashiko lessons</a></li>
+        <li><a href="https://github.blog/changelog/2026-11-18-wait-for-pull-request-events-with-github-cli/">GitHub: Wait for pull request events with GitHub CLI</a></li>
+        <li><a href="https://arxiv.org/abs/2611.25146">arXiv: EverydayBench</a></li>
+        <li><a href="https://arxiv.org/abs/2611.25003">arXiv: A Model of Diverse Sampling from Language Models</a></li>
+        <li><a href="https://arxiv.org/abs/2611.23779">arXiv: TabBioMed</a></li>
+        <li><a href="https://arxiv.org/abs/2611.27159">arXiv: From Acting to Learning</a></li>
+        <li><a href="https://arxiv.org/abs/2611.27973">arXiv: MemOnce</a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
