@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nottia Weekly Newsletter - 2026-12-01</title>
+  <style>
+    :root {
+      --ink: #151718;
+      --sub: #5d646b;
+      --line: #d8dde2;
+      --bg: #f6f7f4;
+      --panel: #ffffff;
+      --blue: #255e7c;
+      --green: #286f58;
+      --rust: #8a5636;
+      --soft-blue: #e8f1f5;
+      --soft-green: #e9f3ee;
+      --soft-rust: #f4ece5;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Malgun Gothic", "맑은 고딕", Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.62;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(37, 94, 124, 0.28);
+    }
+
+    a:hover {
+      border-bottom-color: var(--blue);
+    }
+
+    code {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .wrap {
+      width: min(1080px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 30px 0 58px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-top: 3px solid var(--ink);
+      border-bottom: 1px solid var(--line);
+      color: var(--sub);
+      font-size: 13px;
+    }
+
+    .topbar strong {
+      color: var(--ink);
+    }
+
+    .hero {
+      padding: 34px 0 28px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 760px;
+      font-size: clamp(34px, 5.5vw, 68px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 16px 0 0;
+      max-width: 720px;
+      color: #343a40;
+      font-size: 17px;
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      color: var(--sub);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .digest {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 22px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .glance,
+    .editorial {
+      padding: 20px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+    }
+
+    .glance ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .glance li + li {
+      margin-top: 10px;
+    }
+
+    .editorial p {
+      margin: 0;
+      color: #353b41;
+    }
+
+    .brief-list {
+      display: grid;
+      gap: 14px;
+      padding: 24px 0;
+    }
+
+    .brief {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 18px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .label {
+      display: grid;
+      align-content: start;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      width: fit-content;
+      min-height: 25px;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: #263036;
+      background: var(--soft-blue);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .badge.green {
+      background: var(--soft-green);
+      color: var(--green);
+    }
+
+    .badge.rust {
+      background: var(--soft-rust);
+      color: var(--rust);
+    }
+
+    .signal {
+      color: var(--sub);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .brief h2 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.28;
+      letter-spacing: 0;
+    }
+
+    .brief-body p,
+    .brief p {
+      margin: 10px 0 0;
+      color: #363d43;
+      font-size: 15px;
+    }
+
+    .brief-body p:first-child {
+      margin-top: 10px;
+    }
+
+    .keyword-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0 0;
+    }
+
+    .keyword-card {
+      min-height: 118px;
+      padding: 14px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--blue);
+    }
+
+    .keyword-title {
+      display: block;
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .keyword-card p {
+      margin: 0;
+      color: #363d43;
+      font-size: 14px;
+      line-height: 1.58;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .links a {
+      display: inline-flex;
+      min-height: 30px;
+      align-items: center;
+      padding: 4px 10px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      color: #25313a;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .source-table {
+      margin-top: 18px;
+      padding-top: 20px;
+      border-top: 3px solid var(--ink);
+    }
+
+    .source-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 22px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 14px;
+    }
+
+    .source-grid li {
+      padding: 0 0 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    @media (max-width: 820px) {
+      .digest,
+      .brief {
+        grid-template-columns: 1fr;
+      }
+
+      .source-grid,
+      .keyword-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <span><a href="../"><strong>Nottia Weekly Newsletter</strong></a> / 2026년 12월 1일 27호</span>
+      <span>2026-11-25 - 2026-12-01</span>
+    </div>
+
+    <header class="hero">
+      <div>
+        <h1>AI가 일을 나눌수록, 통제와 비용도 제품이 된 주</h1>
+        <p class="subtitle">Nottia Weekly Newsletter 27호는 에이전트가 대화창을 넘어 프로젝트·웹사이트·개발도구에 들어오면서 사람의 통제, 조직의 비용, 모델 교체까지 운영 항목이 된 흐름을 살펴봅니다.</p>
+      </div>
+    </header>
+
+    <section class="digest">
+      <div class="glance">
+        <h2 class="section-title">This Week in 4 Lines</h2>
+        <ol>
+          <li>Gemini를 쓴 산타 전화는 자유로운 음성 대화에 아동용 안전 필터와 개인정보 경계를 함께 붙였습니다.</li>
+          <li>OpenAI와 국내 미래전략회의는 더 강한 AI를 만들수록 공통 안전기준과 책임 구조가 먼저 필요하다고 제안했습니다.</li>
+          <li>Claude Projects와 Cloudflare Search for Agents는 여러 작업을 병렬화하고 웹사이트를 에이전트가 찾기 쉬운 지식면으로 바꿨습니다.</li>
+          <li>GitHub Copilot은 예약 작업, 코드 리뷰 과금, 모델 지원 종료를 통해 에이전트 운영의 비용과 수명주기를 드러냈습니다.</li>
+        </ol>
+      </div>
+      <div class="editorial">
+        <h2 class="section-title">Editorial Note</h2>
+        <p>이번 주의 핵심은 AI 기능이 더 많아졌다는 사실보다 기능을 지속해서 운영하는 조건이 전면에 나왔다는 점입니다. 병렬 작업에는 관리자 설정과 사용량 한도가 따라오고, 사이트 검색에는 공개 범위와 요금이 붙으며, 코드 리뷰와 모델 선택에는 기본 과금 주체와 종료 일정이 생깁니다. 에이전트 도입의 다음 질문은 “무엇을 할 수 있나”에서 “누가 허용하고, 누가 지불하며, 언제 교체할 것인가”로 이동하고 있습니다.</p>
+      </div>
+    </section>
+
+    <section class="brief-list" aria-label="Briefing list">
+      <article class="brief">
+        <div class="label">
+          <span class="badge rust">01 Icebreaker</span>
+          <span class="signal">선정 이유: 아동용 음성 안전</span>
+        </div>
+        <div>
+          <h2>산타 전화가 정해진 대사를 벗어나도, 안전선 안에서 대화한다</h2>
+          <div class="brief-body">
+            <p>호주 Telstra의 무료 산타 전화가 Gemini 기반 고객 경험 에이전트를 적용해 아이의 말에 실시간으로 답하는 양방향 음성 대화로 바뀌었습니다. 자유로운 대화를 열면서도 연령에 맞는 주제와 개인정보 보호를 제품 조건으로 함께 둔 사례입니다.</p>
+            <div class="keyword-cards" aria-label="Telstra 산타 전화 핵심 키워드">
+              <div class="keyword-card">
+                <strong class="keyword-title">대본 대신 실시간 대화</strong>
+                <p>미리 정한 선택지에 답하는 방식에서 벗어나 아이의 질문과 맥락에 맞춰 산타가 자연스럽게 대화를 이어갑니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">듣기·생각하기·말하기를 한 흐름으로</strong>
+                <p>Google DeepMind의 단일 복합 음성 모델이 음성 인식, 추론, 음성 합성을 연결합니다. 실제 체감 품질은 공개 시연이 아닌 사용 환경에서 따로 확인해야 합니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">아동용 주제 경계를 실시간 검사</strong>
+                <p>다층 안전장치가 대화를 축제와 연령 적합 주제 안에 두고, 응답을 안전 필터로 확인한다고 Google은 설명했습니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">호주 공중전화에서 크리스마스이브까지</strong>
+                <p>호주 전역 1만4천여 대 Telstra 공중전화에서 크리스마스이브까지 이용할 수 있는 지역 한정 서비스입니다.</p>
+              </div>
+            </div>
+          </div>
+          <div class="links">
+            <a href="https://blog.google/intl/en-au/feed/telstras-santa-hotline-gets-a-gemini-upgrade/">Google Australia: Telstra Santa Hotline</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="brief">
+        <div class="label">
+          <span class="badge">02 Main</span>
+          <span class="signal">선정 이유: 공통 안전기준 제안</span>
+        </div>
+        <div>
+          <h2>OpenAI, 더 강한 모델로 넘어가기 전에 보호책을 먼저 증명하자고 제안한다</h2>
+          <div class="brief-body">
+            <p>OpenAI는 초지능 개발 경쟁이 계속되더라도 사람의 통제를 지키기 위한 공통 기준이 필요하다는 입장을 냈습니다. 능력이 일정 문턱을 넘기 전에 충분한 안전장치를 증명하고, 기업마다 다른 판단을 최소 공통선으로 묶자는 제안입니다.</p>
+            <div class="keyword-cards" aria-label="OpenAI 공통 안전기준 제안 핵심 키워드">
+              <div class="keyword-card">
+                <strong class="keyword-title">능력 문턱마다 보호책을 확인</strong>
+                <p>연속적인 능력 기준을 두고 다음 단계로 넘어가기 전에 안전·보안·정렬 보호책이 충분한지 입증하자는 원칙입니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">경쟁과 공통 기준을 함께 둔다</strong>
+                <p>상업·국가 경쟁은 이어가되 신중한 기업만 불리해지지 않도록 프런티어 연구소가 안전 기준을 공유해야 한다고 주장했습니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">첫 문턱은 감시 가능성</strong>
+                <p>초기 기준은 모델 행동을 계속 관찰할 수 있는지를 중심에 두고, perplexity를 다른 평가와 함께 활용하는 방안을 제안했습니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">합의된 법이나 규정은 아니다</strong>
+                <p>현재 업계 합의나 시행 규정이 아니라 OpenAI의 제안입니다. 측정 기준의 타당성과 적용 방식은 별도 사회적 논의가 필요합니다.</p>
+              </div>
+            </div>
+          </div>
+          <div class="links">
+            <a href="https://openai.com/index/people-must-remain-in-control-of-the-future/">OpenAI: People must remain in control</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="brief">
+        <div class="label">
+          <span class="badge">02 Main</span>
+          <span class="signal">선정 이유: 병렬 작업 운영</span>
+        </div>
+        <div>
+          <h2>Claude Projects, 한 대화에서 일을 나누고 여러 스레드를 병렬로 돌린다</h2>
+          <div class="brief-body">
+            <p>Claude의 새 Projects가 Team과 Enterprise 베타로 확대됐습니다. 사용자는 메인 대화에 목표를 말하고, coordinator는 작업을 여러 스레드로 나눠 병렬 실행하며 완료한 일과 사람의 판단이 필요한 지점을 한곳에 모읍니다.</p>
+            <div class="keyword-cards" aria-label="Claude Projects 핵심 키워드">
+              <div class="keyword-card">
+                <strong class="keyword-title">폴더에서 작업 조정자로</strong>
+                <p>기존 Projects가 파일과 대화를 묶는 폴더였다면 새 버전은 coordinator가 작업 스레드를 만들고 진행을 관리합니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">각 스레드가 지침과 기억을 이어받는다</strong>
+                <p>새 스레드는 프로젝트 지침을 공유하고, 클라우드 스레드는 프로젝트 기억을 활용해 이전 결정을 바탕으로 계속 작업합니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">기존 프로젝트는 classic으로 유지</strong>
+                <p>기존 프로젝트는 그대로 남고 업그레이드는 선택입니다. 새 프로젝트는 현재 다른 조직 구성원과 공유되지 않습니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">Enterprise는 관리자 활성화가 필요</strong>
+                <p>Team은 12월 9일부터 자격 조직에 기본 활성화가 시작되고, Enterprise는 관리자가 켜야 합니다. 병렬 작업은 단일 채팅보다 플랜 한도를 빠르게 쓸 수 있습니다.</p>
+              </div>
+            </div>
+          </div>
+          <div class="links">
+            <a href="https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise">Anthropic: Claude Projects beta</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="brief">
+        <div class="label">
+          <span class="badge">02 Main</span>
+          <span class="signal">선정 이유: 에이전트용 웹 검색면</span>
+        </div>
+        <div>
+          <h2>Cloudflare, 스위치 하나로 웹사이트에 에이전트용 검색 API를 연다</h2>
+          <div class="brief-body">
+            <p>Search for Agents는 사이트 운영자가 별도 검색 통합을 만들지 않아도 콘텐츠를 색인하고 도메인 아래 검색 엔드포인트를 공개하게 합니다. 에이전트가 페이지를 무작정 순회하는 대신 사이트가 제공한 검색면에서 필요한 근거를 찾는 구조입니다.</p>
+            <div class="keyword-cards" aria-label="Cloudflare Search for Agents 핵심 키워드">
+              <div class="keyword-card">
+                <strong class="keyword-title">도메인에 <code>/.well-known/search</code></strong>
+                <p>기능을 켜면 Cloudflare가 AI Search 인스턴스를 만들고 콘텐츠를 색인해 도메인의 검색 경로에 엔드포인트를 노출합니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">답변이 아니라 Markdown 근거를 반환</strong>
+                <p>검색 결과는 AI가 만든 최종 답이 아니라 관련 콘텐츠와 출처입니다. 에이전트는 자신의 모델과 대화 안에서 이를 사용합니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">검색 가능 범위는 운영자가 정한다</strong>
+                <p>공개 검색을 의도한 콘텐츠만 색인해야 하며 요청은 AI Crawl Control과 WAF 설정의 적용을 받습니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">전 요금제 베타, 사용량은 과금 대상</strong>
+                <p>모든 요금제에서 베타로 제공되지만 수집, 저장, 검색은 AI Search 가격과 플랜 한도를 따릅니다. 무료 무제한 기능은 아닙니다.</p>
+              </div>
+            </div>
+          </div>
+          <div class="links">
+            <a href="https://blog.cloudflare.com/search-for-agents/">Cloudflare: Search for Agents</a>
+            <a href="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/">Cloudflare Search for Agents docs</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="brief">
+        <div class="label">
+          <span class="badge">02 Main</span>
+          <span class="signal">선정 이유: 국내 책임 구조 논의</span>
+        </div>
+        <div>
+          <h2>국내 AI 자율화 논의, 산업 데이터와 책임 제도를 같은 과제로 올린다</h2>
+          <div class="brief-body">
+            <p>과학기술정보통신부의 제3차 미래전략회의는 AI가 산업 현장에서 자율적으로 판단하고 실행할 때 필요한 데이터·모델·실증환경과 책임 제도를 함께 논의했습니다. 기술 적용과 사회적 신뢰를 따로 미루지 말자는 정책 탐색 단계입니다.</p>
+            <div class="keyword-cards" aria-label="AI 자율화 미래전략회의 핵심 키워드">
+              <div class="keyword-card">
+                <strong class="keyword-title">산업 데이터를 먼저 쌓는다</strong>
+                <p>제조 AI 경쟁력의 기반으로 산업 데이터 구축과 산업별 특화 AI 모델 개발이 제안됐습니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">현장에서 검증할 환경이 필요</strong>
+                <p>모델 성능만 보는 대신 실제 산업 조건에서 자율화 기술을 시험할 수 있는 현장 실증환경을 과제로 올렸습니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">면허와 책임보험도 논의 대상</strong>
+                <p>안전한 활용을 뒷받침할 연구개발자 면허제와 AI 책임보험 같은 제도 설계가 전문가 제안으로 소개됐습니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">확정 정책이나 시행안은 아니다</strong>
+                <p>이번 회의는 전문가 발제와 자유토론 단계입니다. 면허제와 책임보험이 결정되거나 시행된 것으로 읽으면 안 됩니다.</p>
+              </div>
+            </div>
+          </div>
+          <div class="links">
+            <a href="https://m.korea.kr/briefing/pressReleaseView.do?newsId=156790666&amp;pWise=mSub&amp;pWiseSub=C5">대한민국 정책브리핑</a>
+            <a href="https://eiec.kdi.re.kr/policy/materialView.do?num=290080&amp;pg=&amp;pp=&amp;topic=C">KDI 정책자료 요약</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="brief">
+        <div class="label">
+          <span class="badge">03 Dev</span>
+          <span class="signal">선정 이유: 예약형 개발 에이전트</span>
+        </div>
+        <div>
+          <h2>GitHub Copilot for JetBrains, 반복 작업을 일정에 맞춰 실행한다</h2>
+          <div class="brief-body">
+            <p>JetBrains용 GitHub Copilot 업데이트는 정기 작업 자동화와 외부 모델 선택, 앱에서 IDE로 이어지는 세션을 추가했습니다. 개발 에이전트가 한 번의 요청을 처리하는 도구에서 예약 실행되는 운영 구성요소로 이동한 변화입니다.</p>
+            <div class="keyword-cards" aria-label="GitHub Copilot for JetBrains 핵심 키워드">
+              <div class="keyword-card">
+                <strong class="keyword-title">정기 작업 자동화는 프리뷰</strong>
+                <p>Copilot에서 자동화 작업을 만들고 일정에 따라 반복 실행할 수 있습니다. 안정성과 권한 범위는 프리뷰 조건으로 확인해야 합니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">Foundry·Azure OpenAI 모델 연결</strong>
+                <p>Copilot agent에 Microsoft Foundry와 Azure OpenAI 모델을 설정하고 추론 강도를 선택할 수 있습니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">앱에서 시작한 세션을 IDE에서 잇는다</strong>
+                <p>Copilot 앱 세션을 IntelliJ IDEA에서 열어 같은 작업을 이어갈 수 있어 장치와 실행면 사이의 인수인계를 줄입니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">JetBrains MCP는 2026.1 이상에서 GA</strong>
+                <p>내장 MCP 서버 통합은 JetBrains IDE 2026.1 이상에서 정식 제공됩니다. 2025.2 지원은 종료돼 2025.3 이상으로 올려야 합니다.</p>
+              </div>
+            </div>
+          </div>
+          <div class="links">
+            <a href="https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains/">GitHub: Copilot for JetBrains update</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="brief">
+        <div class="label">
+          <span class="badge">03 Dev</span>
+          <span class="signal">선정 이유: AI 비용 기본값</span>
+        </div>
+        <div>
+          <h2>Copilot 코드 리뷰, 12월 30일부터 미설정 조직 과금이 기본이 된다</h2>
+          <div class="brief-body">
+            <p>GitHub는 Copilot Business·Enterprise 조직이 코드 리뷰 과금 주체를 정하지 않았을 때의 기본값을 12월 30일부터 조직 과금으로 바꿉니다. AI 기능을 켜는 것만큼 비용 소유자와 예산 정책을 명시하는 일이 중요해진 사례입니다.</p>
+            <div class="keyword-cards" aria-label="Copilot 코드 리뷰 과금 핵심 키워드">
+              <div class="keyword-card">
+                <strong class="keyword-title">미설정 조직의 기본값만 바뀐다</strong>
+                <p>Member 또는 Organization을 이미 선택했다면 설정은 유지됩니다. 모든 코드 리뷰가 일괄 조직 과금으로 바뀌는 것은 아닙니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">적용일은 12월 30일</strong>
+                <p>유료 Copilot 라이선스가 있는 구성원의 리뷰는 별도 선택이 없으면 저장소 소유 조직에 청구됩니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">개인 entitlement를 유지할 수 있다</strong>
+                <p>기존 방식으로 유지하려면 적용일 전에 정책 설정에서 Member를 명시적으로 선택하면 됩니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">AI Credits 유료 사용이 전제</strong>
+                <p>조직 과금은 AI Credits 유료 사용이 필요하고 지출을 늘릴 수 있습니다. 과금 잠금 등 조건이 있으면 Member로 설정됩니다.</p>
+              </div>
+            </div>
+          </div>
+          <div class="links">
+            <a href="https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/">GitHub: Copilot code review billing</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="brief">
+        <div class="label">
+          <span class="badge">03 Dev</span>
+          <span class="signal">선정 이유: 모델 수명주기</span>
+        </div>
+        <div>
+          <h2>Copilot의 Claude Opus 4.8 fast 종료, 모델 이름도 운영 의존성이다</h2>
+          <div class="brief-body">
+            <p>GitHub는 Anthropic의 접근 종료에 따라 Claude Opus 4.8 fast를 11월 30일 Copilot 전면에서 제거했습니다. 에이전트 품질을 특정 모델 이름에 고정하면 공급자의 지원 종료가 곧 워크플로 변경으로 이어진다는 신호입니다.</p>
+            <div class="keyword-cards" aria-label="Copilot Claude Opus 4.8 fast 종료 핵심 키워드">
+              <div class="keyword-card">
+                <strong class="keyword-title">Chat부터 코드 완성까지 전면 종료</strong>
+                <p>Copilot Chat, 인라인 수정, ask·agent 모드, 코드 완성에서 모델을 더 이상 선택할 수 없습니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">대체 모델은 최신 Claude Opus</strong>
+                <p>GitHub는 최신 Claude Opus 모델을 대안으로 안내했습니다. 같은 이름 계열이라도 품질·비용·동작을 다시 검증해야 합니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">기본 모델 정책이면 자동 활성화 가능</strong>
+                <p>Business·Enterprise에서 전역 기본값을 끄거나 모델을 명시 차단하지 않았다면 제안된 대체 모델이 자동 활성화됩니다.</p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">워크플로는 모델 ID와 분리한다</strong>
+                <p>중요 자동화는 지원 모델 목록과 종료 공지를 점검하고, 특정 모델 부재에서도 안전하게 멈추거나 대체되도록 설계할 필요가 있습니다.</p>
+              </div>
+            </div>
+          </div>
+          <div class="links">
+            <a href="https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026/">GitHub: Claude Opus 4.8 fast deprecation</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="brief">
+        <div class="label">
+          <span class="badge green">04 Research</span>
+          <span class="signal">선정 이유: 수행·검색·검증 연구 5선</span>
+        </div>
+        <div>
+          <h2>이번 주 연구 노트: 잘 수행하고, 덜 호출하고, 의미까지 지키는 AI</h2>
+          <div class="brief-body">
+            <p>이번 주 논문은 에이전트가 필요한 질문을 하는지, 검색 문서를 얼마나 평가해야 하는지, 실패 경험을 어떻게 지식으로 바꾸는지 살펴봅니다. 문장 다듬기의 의미 보존과 코드 명세 증명까지, 결과를 믿을 근거가 평가 대상으로 넓어집니다.</p>
+            <div class="keyword-cards" aria-label="이번 주 연구 노트 핵심 키워드">
+              <div class="keyword-card">
+                <strong class="keyword-title">MultiVerse: 묻지 않아서 실패하는 에이전트</strong>
+                <p>35개 서비스와 809개 도구를 모사한 평가에서 최고 조합의 평균 성공률은 70.0%였습니다. 다중 대화 실험의 29.5%는 필요한 정보를 사용자에게 묻지 않은 채 끝났습니다. <a href="https://arxiv.org/abs/2611.37957">arXiv</a></p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">Single-pass RAG: 한 번의 문서 평가</strong>
+                <p>고정된 질문·검색 후보·문맥 예산에서 문서별 관련성을 한 번 평가해도 주요 개선을 얻었습니다. 반복 판정은 호출 수를 늘렸지만 일관된 추가 이득을 보이지 않았습니다. <a href="https://arxiv.org/abs/2611.37839">arXiv</a></p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">SkillACE: 실패 원인별로 스킬을 고친다</strong>
+                <p>오류 유형마다 작은 절차 지식을 따로 진화시키는 방식입니다. 네 텍스트 기반 에이전트 벤치마크에서 스킬 없는 기준보다 평균 점수가 11.5점 높았다고 보고했습니다. <a href="https://arxiv.org/abs/2611.37670">arXiv</a></p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">Semantic Audit: 매끈한 문장 속 의미 변화</strong>
+                <p>문장을 자연스럽게 고쳐도 가능성·빈도·정밀도가 달라질 수 있습니다. 원문이 약속한 내용을 짧은 체크리스트로 대조하면 잘못된 승인을 줄일 수 있음을 보였습니다. <a href="https://arxiv.org/abs/2611.37726">arXiv</a></p>
+              </div>
+              <div class="keyword-card">
+                <strong class="keyword-title">AutoSpec: 코드가 명세를 만족하는지 증명</strong>
+                <p>Rust 구현을 Lean의 수학적 표현과 연결해 코딩 에이전트가 명세를 증명하도록 합니다. 아홉 알고리즘 영역의 159개 사례에서 구조적 추론이 주요 난제로 드러났습니다. <a href="https://arxiv.org/abs/2611.37395">arXiv</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="source-table">
+      <h2 class="section-title">Source List</h2>
+      <ul class="source-grid">
+        <li><a href="https://blog.google/intl/en-au/feed/telstras-santa-hotline-gets-a-gemini-upgrade/">Google Australia: Telstra Santa Hotline</a></li>
+        <li><a href="https://openai.com/index/people-must-remain-in-control-of-the-future/">OpenAI: People must remain in control</a></li>
+        <li><a href="https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise">Anthropic: Claude Projects beta</a></li>
+        <li><a href="https://blog.cloudflare.com/search-for-agents/">Cloudflare: Search for Agents</a></li>
+        <li><a href="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/">Cloudflare: Search for Agents docs</a></li>
+        <li><a href="https://m.korea.kr/briefing/pressReleaseView.do?newsId=156790666&amp;pWise=mSub&amp;pWiseSub=C5">대한민국 정책브리핑: AI 자율화 미래전략회의</a></li>
+        <li><a href="https://eiec.kdi.re.kr/policy/materialView.do?num=290080&amp;pg=&amp;pp=&amp;topic=C">KDI: AI 자율화 정책자료 요약</a></li>
+        <li><a href="https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains/">GitHub: Copilot for JetBrains update</a></li>
+        <li><a href="https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/">GitHub: Copilot code review billing</a></li>
+        <li><a href="https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026/">GitHub: Claude Opus 4.8 fast deprecation</a></li>
+        <li><a href="https://arxiv.org/abs/2611.37957">arXiv: MultiVerse</a></li>
+        <li><a href="https://arxiv.org/abs/2611.37839">arXiv: Single Pass Document Assessment</a></li>
+        <li><a href="https://arxiv.org/abs/2611.37670">arXiv: SkillACE</a></li>
+        <li><a href="https://arxiv.org/abs/2611.37726">arXiv: Semantic Audit of LLM Rewrites</a></li>
+        <li><a href="https://arxiv.org/abs/2611.37395">arXiv: AutoSpec</a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
